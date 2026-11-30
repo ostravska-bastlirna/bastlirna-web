@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { Instagram, Linkedin, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DiscordIcon } from "@/components/shared/discord-icon";
 import { GithubIcon } from "@/components/shared/github-icon";
 import { cn } from "@/lib/utils";
-import { getDiscordInviteUrl, getGithubUrl, getInstagramUrl, getLinkedinUrl, getYoutubeUrl } from "@/lib/links";
+import { getDiscordInviteUrl, getFacebookUrl, getGithubUrl, getInstagramUrl, getLinkedinUrl, getYoutubeUrl } from "@/lib/links";
 
 const iconLinkClass = "inline-flex items-center justify-center border border-primary/40 text-white/80 transition-colors hover:border-primary hover:text-primary focus-visible:border-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
@@ -28,6 +28,7 @@ export const SocialLinks = async ({ variant = "header" }: SocialLinksProps) => {
     { key: "linkedin", url: getLinkedinUrl(), label: t("linkedin"), icon: <Linkedin aria-hidden="true" className={size.icon} /> },
     ...(isFooter ? [
       { key: "instagram", url: getInstagramUrl(), label: t("instagram"), icon: <Instagram aria-hidden="true" className={size.icon} /> },
+      { key: "facebook", url: getFacebookUrl(), label: t("facebook"), icon: <Facebook aria-hidden="true" className={size.icon} /> },
       { key: "youtube", url: getYoutubeUrl(), label: t("youtube"), icon: <Youtube aria-hidden="true" className={size.icon} /> },
     ] : [
       { key: "discord", url: getDiscordInviteUrl(), label: t("discord"), icon: <DiscordIcon className={size.icon} /> },

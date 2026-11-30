@@ -25,6 +25,11 @@ export const getInstagramUrl = () => {
   return url?.startsWith("https://www.instagram.com/") || url?.startsWith("https://instagram.com/") ? url : undefined;
 };
 
+export const getFacebookUrl = () => {
+  const url = process.env.FACEBOOK_URL;
+  return url?.startsWith("https://www.facebook.com/") || url?.startsWith("https://facebook.com/") ? url : undefined;
+};
+
 export const getYoutubeUrl = () => {
   const url = process.env.YOUTUBE_URL;
   return url?.startsWith("https://www.youtube.com/") || url?.startsWith("https://youtube.com/") ? url : undefined;
