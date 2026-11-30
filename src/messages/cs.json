@@ -3,7 +3,7 @@
     "name": "Ostravská Bastlírna",
     "nameFirst": "ostravská",
     "nameSecond": "bastlírna",
-    "description": "Komunita lidí, kteří v Ostravě staví věci a chtějí se potkávat nad vlastními projekty."
+    "description": "Ostravská Bastlírna je nová komunita lidí, kteří v Ostravě a okolí tvoří v oborech: hardware, 3D tisk, software, DevOps, AI i design. Chceme se pravidelně potkávat, ukazovat si rozdělané projekty, pomáhat si a učit se od sebe."
   },
   "nav": {
     "label": "Hlavní navigace",
@@ -28,7 +28,7 @@
     "windowAlt": "Pixelová ilustrace dílny: 3D tiskárna, lampa a pracovní stůl, v pozadí ostravská těžní věž.",
     "boardCaption": "rev 0.1",
     "footerPrompt": "./pripojit --discord",
-    "intro": "Přijď pokecat, dát si pivo nebo ukázat, na čem děláš. Nic není povinné.",
+    "intro": "Přijď pokecat, dát si pivo nebo ukázat, na čem děláš.",
     "meetups": "pořádáme pravidelné meetupy",
     "meetupsDetail": "vstup zdarma",
     "topics": "HW | 3D tisk | dev | DevOps | AI | design",
