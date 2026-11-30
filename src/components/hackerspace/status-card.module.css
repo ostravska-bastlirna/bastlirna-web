@@ -1,0 +1,4 @@
+/* Same stepped blink as the LEDs on the homepage board. */
+.led { animation: blink 1.4s steps(1, end) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .led { animation: none; } }

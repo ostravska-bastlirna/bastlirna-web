@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="supported-color-schemes" content="dark" />
+    <title>Nová registrace aktivního člena</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
+    <style>
+      body { margin: 0; padding: 0; background: #05080c; }
+      a { color: #2fd6ff; }
+      @media (max-width: 600px) {
+        .container { width: 100% !important; }
+        .px { padding-left: 22px !important; padding-right: 22px !important; }
+        .title { font-size: 22px !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;padding:0;background:#05080c;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{{{MEMBERSHIP_ID}}} · {{{NAME}}} čeká na kontaktování.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#05080c;">
+      <tr><td align="center" style="padding:32px 12px;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+          <tr><td class="px" style="padding:0 4px 20px;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:16px;line-height:1;letter-spacing:-0.04em;color:#f0f1ed;">ostravská<span style="color:#2fd6ff;">_bastlírna</span></td></tr>
+          <tr><td style="background:#0b1219;border:1px solid #1c5a72;border-top:4px solid #2fd6ff;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td class="px" style="padding:32px 36px 34px;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;color:#f0f1ed;">
+                <p style="margin:0 0 20px;font-size:12px;line-height:1.5;color:#2fd6ff;">&gt; ./registrace --novy-clen</p>
+                <h1 class="title" style="margin:0 0 16px;font-size:26px;line-height:1.2;font-weight:400;letter-spacing:-0.05em;color:#f0f1ed;">Nová registrace aktivního člena</h1>
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#a9b3bf;">Někdo odeslal registraci na webu. Stav: čeká na kontaktování přes Discord.</p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;border:1px solid #1c5a72;background:#05080c;">
+                  <tr><td style="padding:12px 16px;border-bottom:1px solid #1c5a72;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;"><span style="display:block;font-size:11px;line-height:1.5;color:#a9b3bf;">Membership ID</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.55;color:#f0f1ed;white-space:pre-line;"><span style="color:#f3b21b;">{{{MEMBERSHIP_ID}}}</span></span></td></tr>
+                  <tr><td style="padding:12px 16px;border-bottom:1px solid #1c5a72;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;"><span style="display:block;font-size:11px;line-height:1.5;color:#a9b3bf;">Jméno nebo přezdívka</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.55;color:#f0f1ed;white-space:pre-line;">{{{NAME}}}</span></td></tr>
+                  <tr><td style="padding:12px 16px;border-bottom:1px solid #1c5a72;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;"><span style="display:block;font-size:11px;line-height:1.5;color:#a9b3bf;">Discord username</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.55;color:#f0f1ed;white-space:pre-line;">{{{DISCORD_USERNAME}}}</span></td></tr>
+                  <tr><td style="padding:12px 16px;border-bottom:1px solid #1c5a72;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;"><span style="display:block;font-size:11px;line-height:1.5;color:#a9b3bf;">Oblasti zapojení</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.55;color:#f0f1ed;white-space:pre-line;">{{{AREAS}}}</span></td></tr>
+                  <tr><td style="padding:12px 16px;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;"><span style="display:block;font-size:11px;line-height:1.5;color:#a9b3bf;">Datum registrace</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.55;color:#f0f1ed;white-space:pre-line;">{{{REGISTERED_AT}}}</span></td></tr>
+                </table>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;"><tr><td style="background:#2fd6ff;"><a href="{{{OUTLINE_URL}}}" style="display:inline-block;padding:12px 20px;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;font-weight:600;color:#05080c;text-decoration:none;">Otevřít dokument v Outline</a></td></tr></table>
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#a9b3bf;">Finanční přísliby, vybavení a kontakty jsou jen v privátním dokumentu v Outline.</p>
+              </td></tr>
+            </table>
+          </td></tr>
+          <tr><td class="px" style="padding:20px 4px 0;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:11px;line-height:1.7;color:#a9b3bf;">Interní upozornění pro Core Team Ostravské Bastlírny. Nepřeposílej ho mimo Core Team.<br /><a href="https://bastlirna-ostrava.vantuch.dev" style="color:#2fd6ff;">bastlirna-ostrava.vantuch.dev</a></td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>
