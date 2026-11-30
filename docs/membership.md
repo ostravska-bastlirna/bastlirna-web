@@ -115,7 +115,7 @@ Stav eviduje Core Team přímo v dokumentu (pole „Stav registrace“, „Datum
 1. Oprava: Core Team upraví členský dokument v Outline a do Interních poznámek zapíše datum a důvod.
 2. Smazání: smažte členský dokument v Outline a vysypte ho i z koše Outline, pak odstraňte řádky s jeho Membership ID ze souhrnných registrů (Equipment, Financial, Partnerships).
 3. Notifikace: smažte zprávu webhooku v Core Team kanálu na Discordu a e-mail z `MEMBERSHIP_NOTIFICATION_EMAIL`. Potvrzovací e-mail ve schránce člena smazat nejde. V Resendu zůstávají logy odeslání podle jeho retence.
-4. Revize v historii dokumentu Outline a zálohy: řiďte se retenční politikou (otevřená otázka).
+4. Revize v historii dokumentu Outline a zálohy: data v zálohách zůstávají, dokud se záloha nepřepíše.
 
 ## Zálohování
 
@@ -125,9 +125,9 @@ Outline je self-hosted, takže registrace jsou tak bezpečné, jak bezpečné js
 
 - Data vidí jen pověření organizátoři: privátní kolekce bez přístupu běžných členů. Komunitní AI asistent nesmí mít token ani členství v této kolekci. API klíč pro web zakládejte pod účtem, který vidí jen tuto kolekci, a pokud to verze instance umí, s omezenými scopes (`collections.info`, `documents.info`, `documents.list`, `documents.search`, `documents.create`).
 - Minimalizace: žádná sériová čísla, adresy, telefon ani Discord User ID. Vybavení se popisuje volným textem.
-- Externí zpracovatelé: Vercel (hosting), Cloudflare (Turnstile, případně Access), provozovatel serveru Outline, Resend (e-maily), Discord (interní notifikace).
+- Externí zpracovatelé: Vercel (hosting), Cloudflare (Turnstile, případně Access), Oracle Cloud (VPS s Outline, region Frankfurt), Resend (e-maily), Discord (interní notifikace).
 - E-maily jsou čistě transakční, žádný marketing.
-- Informace o zpracování: `/membership/osobni-udaje` (verze `PRIVACY_NOTICE_VERSION` v `schema.ts`, ukládá se ke každé registraci). Správce, právní základ a retence jsou označené jako „doplní se před spuštěním“, aplikace si je nevymýšlí. Potvrzující checkbox aktivního zapojení není souhlas se zpracováním.
+- Informace o zpracování: `/membership/osobni-udaje` (verze `PRIVACY_NOTICE_VERSION` v `schema.ts`, ukládá se ke každé registraci). Správce: Jakub Vantuch (jakub.vantuch@ostravska-bastlirna.cz), po založení spolku se správcem stane spolek a vydá se nová verze. Právní základ: oprávněný zájem (čl. 6 odst. 1 písm. f). Retence: registrace bez vzniku členství 12 měsíců od posledního kontaktu, aktivní členové po dobu členství a 12 měsíců po jeho skončení, zálohy do přepsání. Potvrzující checkbox aktivního zapojení není souhlas se zpracováním.
 - Veřejné statistiky v budoucnu jen agregované (stejně jako anketa na `/hackerspace`).
 
 ## Deployment na Vercelu
@@ -159,7 +159,8 @@ Pokud budete chtít Discord zapojit později: v privátním Core Team kanálu Na
 - [ ] Turnstile: hostname produkčního webu, odpovídající site key a secret; pro režim bez pre-clearance cookie nechat pre-clearance vypnutý
 - [ ] Resend: ověřená doména, API klíč, odesílatel a příjemce upozornění; šablony publikované, pokud používáte jejich ID
 - [ ] Pravidlo Vercel WAF pro `POST /api/membership`
-- [ ] Informace o zpracování osobních údajů doplněné a schválené (správce, právní základ, retence); aktualizovaná `PRIVACY_NOTICE_VERSION`
+- [x] Informace o zpracování osobních údajů doplněné (správce, právní základ, retence); `PRIVACY_NOTICE_VERSION` = `2026-11-30`
+- [ ] `MEMBERSHIP_CONTACT_EMAIL` nastavený na kontaktní e-mail správce
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build`
 - [ ] Nový deployment s aktuálním kódem a env proměnnými
 - [ ] Ověřit veřejný přístup bez cookie a jednu interní registraci: dokument v Outline, e-mail členovi i Core Teamu. Pak testovací registraci smazat podle postupu výše.
@@ -168,11 +169,9 @@ Discord webhook je volitelný. Stránky ani API nevyžadují žádné enable pro
 
 ## Otevřené otázky před spuštěním registrací
 
-- Kdo je správce osobních údajů a jaká je právní forma Bastlírny (spolek?)
-- Právní základ zpracování a retenční lhůty
-- Kontaktní e-mail pro opravy a nabídky prostoru (`MEMBERSHIP_CONTACT_EMAIL`)
 - Verze provozované instance Outline: podporuje `id` v `documents.create`, API scopes a privátní kolekce s `permission: null`?
 - Je Outline za Cloudflare Access a je z Vercelu dostupný?
 - Kdo z Core Teamu má přístup ke kolekci a kdo spravuje stav registrací
-- Zálohování instance Outline (frekvence, šifrování, test obnovy)
+- Zálohování instance Outline: zatím neexistuje (frekvence, šifrování, test obnovy)
+- Po založení spolku: změnit správce a vydat novou verzi informací o zpracování
 - Vercel plán a možnost nastavit WAF rate limit

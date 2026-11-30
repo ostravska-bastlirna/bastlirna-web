@@ -16,6 +16,7 @@
     "github": "Ostravská Bastlírna na GitHubu",
     "linkedin": "Ostravská Bastlírna na LinkedInu",
     "instagram": "Ostravská Bastlírna na Instagramu",
+    "facebook": "Ostravská Bastlírna na Facebooku",
     "youtube": "Ostravská Bastlírna na YouTube",
     "qr": "QR kód",
     "home": "Zpět na úvod"
@@ -186,16 +187,15 @@
   "privacy": {
     "pageTitle": "Zpracování osobních údajů",
     "title": "zpracování osobních údajů při registraci",
-    "draft": "Pracovní verze {version}. Před spuštěním registrací ji musí Core Team doplnit a schválit.",
-    "todo": "doplní se před spuštěním",
+    "version": "Verze {version}",
     "sections": {
       "controller": {
         "title": "Kdo údaje zpracovává",
-        "text": "Identita správce osobních údajů a kontakt na něj."
+        "text": "Správcem osobních údajů je Jakub Vantuch, kontakt jakub.vantuch@ostravska-bastlirna.cz. Až komunita založí spolek, stane se správcem spolek a tuto stránku aktualizujeme."
       },
       "data": {
         "title": "Jaké údaje sbíráme",
-        "text": "Jméno nebo přezdívku, e-mail, Discord username, volitelně Discord User ID, a to, co sám uvedeš ve formuláři: oblasti zapojení, nabízené finanční příspěvky, nabízené vybavení, časové možnosti, znalosti a nápady. Nesbíráme sériová čísla ani adresy uložení vybavení."
+        "text": "Jméno nebo přezdívku, e-mail, Discord username a to, co sám uvedeš ve formuláři: oblasti zapojení, nabízené finanční příspěvky, nabízené vybavení, časové možnosti, znalosti a nápady. Nesbíráme sériová čísla ani adresy uložení vybavení."
       },
       "purpose": {
         "title": "Proč je sbíráme",
@@ -203,7 +203,7 @@
       },
       "legalBasis": {
         "title": "Právní základ",
-        "text": "Právní základ zpracování."
+        "text": "Údaje zpracováváme na základě oprávněného zájmu (čl. 6 odst. 1 písm. f) GDPR). Registraci vyplňuješ z vlastní iniciativy, protože se chceš zapojit, a my tvé údaje potřebujeme, abychom tě mohli kontaktovat a domluvit se s tebou. Proti zpracování můžeš kdykoliv vznést námitku."
       },
       "access": {
         "title": "Kdo k údajům má přístup",
@@ -211,7 +211,7 @@
       },
       "processors": {
         "title": "Kdo nám s tím technicky pomáhá",
-        "text": "Vercel (provoz webu), Cloudflare Turnstile (ochrana formuláře před roboty), self-hosted Outline (uložení registrace), Resend (potvrzovací e-mail) a Discord (interní upozornění Core Teamu bez finančních údajů a seznamu vybavení)."
+        "text": "Vercel (provoz webu), Cloudflare Turnstile (ochrana formuláře před roboty), Outline na našem serveru u Oracle Cloud v regionu Frankfurt (uložení registrace), Resend (potvrzovací e-mail) a Discord (interní upozornění Core Teamu bez finančních údajů a seznamu vybavení)."
       },
       "turnstile": {
         "title": "Ochrana formuláře před roboty",
@@ -221,11 +221,11 @@
       },
       "retention": {
         "title": "Jak dlouho údaje držíme",
-        "text": "Doba uchování registrací."
+        "text": "Registraci, ze které nevznikne členství (například se neozveš nebo si to rozmyslíš), smažeme 12 měsíců po posledním kontaktu. U aktivních členů držíme údaje po dobu členství a 12 měsíců po jeho skončení. Pokud jsou údaje i v zálohách, zůstanou tam, dokud se záloha nepřepíše."
       },
       "rights": {
         "title": "Oprava a smazání",
-        "text": "Kdykoliv můžeš požádat o opravu nebo smazání své registrace. Stačí napsat někomu z Core Teamu na Discordu nebo na kontaktní e-mail."
+        "text": "Kdykoliv můžeš požádat o přístup ke svým údajům, jejich opravu nebo smazání. Stačí napsat někomu z Core Teamu na Discordu nebo na jakub.vantuch@ostravska-bastlirna.cz. Pokud máš ke zpracování výhrady, můžeš podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz)."
       },
       "analytics": {
         "title": "Analytika",

@@ -12,7 +12,7 @@ export const SKILLS = ["software", "aiMl", "linux", "devops", "selfHosting", "cy
 
 export const MAX_BODY_BYTES = 64 * 1024;
 /** Version of the privacy notice shown next to the form; stored with each registration. */
-export const PRIVACY_NOTICE_VERSION = "2026-11-29-draft";
+export const PRIVACY_NOTICE_VERSION = "2026-11-30";
 
 const MEDIUM = 500;
 const LONG = 2000;
