@@ -24,9 +24,9 @@ Volitelně `EVENT_URL` (https odkaz na detail nejbližší akce, např. událost
 
 Akce se zapisují do `src/data/events.json` (typ `Event` v `src/data/events.ts`): `title`, `date` (`YYYY-MM-DD`), volitelně `start` a `end` (`HH:MM`, pražský čas), `place` a `url` (registrace na konkrétní akci). Sekce „následující akce“ ukazuje jen akce, které ještě neskončily. Odkazy u jednotlivých akcí používají jejich `url`; úvod a tlačítko pod seznamem vedou do kalendáře z `LUMA_CALENDAR_URL`. Kalendář je dostupný i při prázdném seznamu akcí. Stránka se obnovuje nejpozději minutu po konci akce; bez `end` se akce skryje po půlnoci.
 
-## Neveřejné stránky
+## Hackerspace a členství
 
-`/hackerspace` je veřejný a dostupný z hlavního menu. `/membership` a jeho podstránky zůstávají chráněné preview heslem; odkazy na členství se zobrazují jen s platnou preview session. Konfigurace, registrační tok, Outline, Resend, Discord, GDPR a postup zveřejnění jsou popsané v [docs/membership.md](docs/membership.md).
+`/hackerspace`, `/membership` a `/membership/osobni-udaje` jsou veřejné a přístupné bez přihlášení. Registrace se zpřístupní po konfiguraci Outline a Turnstile; Discord webhook je volitelný. Konfigurace, registrační tok, Outline, Resend a informace o soukromí jsou popsané v [docs/membership.md](docs/membership.md).
 
 ## Ověření
 

@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { CURRENT_PHASE, FACILITIES, ROADMAP_PHASES } from "@/data/hackerspace";
 import { getDiscordInviteUrl } from "@/lib/links";
 import { getContactEmail } from "@/lib/membership/config";
-import { hasPreviewAccess } from "@/lib/preview/guard";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +27,6 @@ const SectionHeading = ({ id, title, text }: { id: string; title: string; text: 
 );
 
 export default async function HackerspacePage() {
-  const showMembership = await hasPreviewAccess();
   const t = await getTranslations("hackerspace");
   const contactEmail = getContactEmail();
   const inviteUrl = getDiscordInviteUrl();
@@ -44,9 +42,9 @@ export default async function HackerspacePage() {
             <p className="inline-block bg-surface px-2 py-1 text-xs text-foreground sm:text-sm"><span aria-hidden="true">&gt; </span>{t("prompt")}</p>
             <h1 className="mt-8 text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[1.05] tracking-[-.06em]">{t("title")}</h1>
             <p className="mt-6 max-w-[46ch] text-base leading-7 text-muted sm:text-lg sm:leading-8">{t("intro")}</p>
-            {showMembership && <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild><Link href="/membership">{t("ctaPrimary")} <span aria-hidden="true">↗</span></Link></Button>
-            </div>}
+            </div>
           </div>
           <StatusCard phases={ROADMAP_PHASES} current={CURRENT_PHASE} />
         </div>
@@ -86,7 +84,7 @@ export default async function HackerspacePage() {
           <h2 id="zapojit" className="text-3xl leading-tight tracking-[-.05em] sm:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-5 max-w-[55ch] text-sm leading-7 text-muted">{t("ctaText")}</p>
           <div className="mt-10 flex flex-wrap items-start gap-5">
-            {showMembership && <Button asChild><Link href="/membership">{t("ctaPrimary")} <span aria-hidden="true">→</span></Link></Button>}
+            <Button asChild><Link href="/membership">{t("ctaPrimary")} <span aria-hidden="true">→</span></Link></Button>
             {partnerHref && (
               <div className="flex flex-col items-start gap-2">
                 <Button asChild variant="outline"><a href={partnerHref} {...(contactEmail ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{t("ctaSecondary")}{!contactEmail && <span aria-hidden="true"> ↗</span>}</a></Button>

@@ -1,6 +1,6 @@
-# Hackerspace a členství (neveřejný náhled)
+# Hackerspace a členství
 
-Stránka `/hackerspace` je veřejná a je v hlavním menu. Stránky `/membership` a `/membership/osobni-udaje` zůstávají neveřejné a bez přihlášení vrací 404. Odkazy a tlačítka členství na hackerspace se renderují pouze s platnou preview session přes `hasPreviewAccess()`; používají stejnou podepsanou cookie jako chráněné stránky. Web žádnou sitemap nemá.
+Stránky `/hackerspace`, `/membership` a `/membership/osobni-udaje` jsou veřejné, dostupné bez přihlášení a indexovatelné. Členství je v hlavním menu, na hackerspace a v patičce úvodní stránky. Veřejné adresy obsahuje `/sitemap.xml`. Registrační tok nepoužívá přihlašovací cookie.
 
 ## Architektura
 
@@ -8,45 +8,29 @@ Vše běží v existující Next.js aplikaci na Vercelu. Nepoužívá se databá
 
 ```
 prohlížeč ── POST /api/membership ──► Route Handler (Node, maxDuration 60 s)
-                                        1. preview session (cookie)
-                                        2. Origin, Content-Type, limit těla 64 kB
-                                        3. Zod validace (sdílené schéma)
-                                        4. Cloudflare Turnstile
-                                        5. Membership ID = MEM-<hash(submissionId)>
-                                        6. Outline: privátní kolekce? existuje už dokument? stejný e-mail?
-                                        7. Outline documents.create (id = submissionId)   ← jediný trvalý zápis
-                                        8. Promise.allSettled: e-mail členovi, e-mail Core Teamu, Discord webhook
-                                        9. 200 → success banner
+                                        1. Origin, Content-Type, limit těla 64 kB
+                                        2. Zod validace (sdílené schéma)
+                                        3. Cloudflare Turnstile
+                                        4. Membership ID = MEM-<hash(submissionId)>
+                                        5. Outline: privátní kolekce? existuje už dokument? stejný e-mail?
+                                        6. Outline documents.create (id = submissionId)   ← jediný trvalý zápis
+                                        7. Promise.allSettled: e-mail členovi, e-mail Core Teamu, Discord webhook
+                                        8. 200 → success banner
 ```
 
 | Soubor | Účel |
 |---|---|
-| `src/proxy.ts` | Preview ochrana stránek, RSC a API, hlavičky `no-store` a `X-Robots-Tag` |
-| `src/lib/preview/*` | Podepsaná session cookie, kontrola v každé stránce (`requirePreviewAccess`) |
-| `src/app/preview/page.tsx`, `src/app/api/preview/*` | Přihlášení a odhlášení náhledu |
 | `src/lib/membership/schema.ts` | Zod schéma pro formulář i API, limity |
 | `src/lib/membership/register.ts` | Registrační tok |
 | `src/lib/membership/outline.ts` | Outline REST klient |
 | `src/lib/membership/document.ts`, `markdown.ts` | Obsah členského dokumentu, escapování |
 | `src/lib/membership/notifications.ts` | Resend a Discord |
-| `src/lib/membership/mock.ts` | Simulované integrace jen pro `next dev` |
 | `src/data/hackerspace.ts` | Výsledky ankety, zázemí, roadmapa (`CURRENT_PHASE`) |
 
-## Preview přístup
+## Dostupnost registrací
 
-- Zapnutí: `MEMBERSHIP_PREVIEW_ENABLED=true`, heslo `MEMBERSHIP_PREVIEW_PASSWORD` (min. 12 znaků), `MEMBERSHIP_PREVIEW_SESSION_SECRET` (min. 32 znaků, `openssl rand -hex 32`). Při jakékoliv chybě konfigurace jsou stránky i `/preview` 404.
-- Přístup: otevři `/preview`, zadej heslo a pokračuj na `/hackerspace` nebo `/membership`. Heslo se posílá jen v těle POST, nikdy v URL.
-- Cookie `__Host-bastlirna_preview`: HttpOnly, Secure, SameSite=Strict, platnost 7 dní, HMAC-SHA256. Podpis zahrnuje hash hesla, takže změna hesla nebo secretu odhlásí všechny.
-- Ochrana je dvojitá: `proxy.ts` (stránky, RSC payload, prefetch, API) a navíc kontrola v každé stránce i v API route.
-- Odpovědi mají `Cache-Control: private, no-store` a `X-Robots-Tag: noindex, nofollow, noarchive`. Metadata stránek mají `robots: noindex, nofollow, noarchive`.
-- Pokusy o heslo: 5 pokusů na 15 minut na IP v rámci jedné instance a zpoždění 750 ms po chybě. Není to distribuovaný limit, proto doporučujeme pravidlo Vercel WAF (viz deployment).
-- Odhlášení: tlačítko „Ukončit náhled“ v liště nahoře.
+Registrace jsou dostupné automaticky, pokud jsou nakonfigurované Outline (`OUTLINE_*`) a `TURNSTILE_SECRET_KEY`. Pro widget ve formuláři nastavte také `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Bez konfigurace integrací API vrací `503 disabled`; samotné stránky zůstávají veřejné. Neexistuje přepínač zapnutí ani preview přihlášení.
 
-## Zapnutí a vypnutí registrací
-
-`MEMBERSHIP_REGISTRATION_ENABLED=true` zapne skutečné odesílání, ale jen když jsou nastavené `OUTLINE_*` a `TURNSTILE_SECRET_KEY`. Jinak formulář zobrazí, že registrace zatím nejsou spuštěné, a API vrací `503 disabled`. Výchozí stav je vypnuto. Stránky zůstávají dostupné nezávisle na tom.
-
-Lokálně: `MEMBERSHIP_MOCK_INTEGRATIONS=true` spolu s `MEMBERSHIP_REGISTRATION_ENABLED=true` pod `pnpm dev` simuluje Outline, e-maily i Discord (data drží jen v paměti procesu). V produkčním buildu se mock nikdy neaktivuje (kontroluje `NODE_ENV === "development"`).
 
 ## API `POST /api/membership`
 
@@ -56,13 +40,12 @@ Tělo: JSON podle `membershipSchema` (`src/lib/membership/schema.ts`), max. 64 k
 |---|---|---|
 | 200 | – | `{ ok: true, membershipId }`, dokument je potvrzeně v Outline |
 | 400 | `bad_request` | neplatný JSON, chybí submission ID, honeypot |
-| 401 | `unauthorized` | chybí preview session |
 | 403 | `verification` / `bad_request` | Turnstile selhal / cizí Origin |
 | 413 | `payload_too_large` | tělo nad 64 kB |
 | 415 | `bad_request` | jiný Content-Type než JSON |
 | 422 | `validation` | `error.fields` = { cesta pole: klíč chyby } |
 | 429 | `rate_limited` | best-effort limit instance |
-| 503 | `disabled` / `unavailable` | registrace vypnuté / Outline nedostupný nebo výsledek nejistý |
+| 503 | `disabled` / `unavailable` | chybí konfigurace integrací / Outline nedostupný nebo výsledek nejistý |
 
 Formulář při chybě ponechá vyplněné hodnoty i stejné submission ID (uložené v `sessionStorage`) a zobrazí srozumitelnou hlášku bez technických detailů.
 
@@ -149,9 +132,9 @@ Outline je self-hosted, takže registrace jsou tak bezpečné, jak bezpečné js
 
 ## Deployment na Vercelu
 
-- Kompatibilní se současným nasazením: Next.js Route Handlers a `proxy.ts` (Node runtime), žádná nová infrastruktura. `maxDuration = 60` s je pod výchozím limitem funkcí (300 s), nejhorší případ toku je kolem 40 s.
+- Kompatibilní se současným nasazením: Next.js Route Handlers (Node runtime), žádná nová infrastruktura. `maxDuration = 60` s je pod výchozím limitem funkcí (300 s), nejhorší případ toku je kolem 40 s.
 - Env proměnné nastavte přes `vercel env` nebo v dashboardu. Secrets nikdy s prefixem `NEXT_PUBLIC_`. Jediná veřejná je site key Turnstile.
-- Doporučené pravidlo Vercel WAF (rate limit): `POST /api/preview/login` a `POST /api/membership`, například 10 požadavků za 10 minut na IP. In-memory limity v kódu jsou jen pojistka v rámci jedné instance.
+- Doporučené pravidlo Vercel WAF (rate limit): `POST /api/membership`, například 10 požadavků za 10 minut na IP. In-memory limity v kódu jsou jen pojistka v rámci jedné instance.
 - Ověřte dostupnost Outline API z Vercelu: po nastavení env zavolejte z Preview deploymentu registraci proti **testovací** kolekci a sledujte logy `outline_*`.
 
 ## Manuální konfigurace
@@ -166,25 +149,22 @@ Outline je self-hosted, takže registrace jsou tak bezpečné, jak bezpečné js
 
 **Turnstile:** v Cloudflare vytvořit widget (režim Managed) pro produkční doménu (a localhost jen pro testovací widget) a nastavit `NEXT_PUBLIC_TURNSTILE_SITE_KEY` a `TURNSTILE_SECRET_KEY`. Pro testy jsou k dispozici oficiální testovací klíče Cloudflare.
 
-**Discord:** v privátním Core Team kanálu Nastavení kanálu → Integrace → Webhooky → Nový webhook, a URL vložit do `DISCORD_MEMBERSHIP_WEBHOOK_URL`. Pro testy použijte samostatný testovací kanál.
+**Discord (volitelný):** pro provoz pouze s Outline a e-mailem nechte `DISCORD_MEMBERSHIP_WEBHOOK_URL` prázdné nebo proměnnou vůbec nenastavujte. Registrace se uloží do Outline, potvrzení přijde členovi a upozornění na `MEMBERSHIP_NOTIFICATION_EMAIL`, pokud je Resend nakonfigurovaný. Discord notifikace se přeskočí a neblokuje registraci.
+
+Pokud budete chtít Discord zapojit později: v privátním Core Team kanálu Nastavení kanálu → Integrace → Webhooky → Nový webhook, a URL vložit do `DISCORD_MEMBERSHIP_WEBHOOK_URL`. Pro testy použijte samostatný testovací kanál.
 
 ## Deployment checklist
 
-- [ ] Preview env (`MEMBERSHIP_PREVIEW_*`) nastavené na Vercelu, ověřený přístup přes `/preview`
-- [ ] Bez cookie: `/hackerspace` vrací 200 bez odkazů na členství, `/membership` a jeho RSC odpovídají 404, `/api/membership` 401
-- [ ] `MEMBERSHIP_REGISTRATION_ENABLED` zatím `false`
-- [ ] Pravidlo Vercel WAF pro oba POST endpointy
+- [ ] Outline: privátní kolekce, existující rodičovský dokument, správná ID a API klíč s potřebnými oprávněními
+- [ ] Turnstile: hostname produkčního webu, odpovídající site key a secret; pro režim bez pre-clearance cookie nechat pre-clearance vypnutý
+- [ ] Resend: ověřená doména, API klíč, odesílatel a příjemce upozornění; šablony publikované, pokud používáte jejich ID
+- [ ] Pravidlo Vercel WAF pro `POST /api/membership`
+- [ ] Informace o zpracování osobních údajů doplněné a schválené (správce, právní základ, retence); aktualizovaná `PRIVACY_NOTICE_VERSION`
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build`
+- [ ] Nový deployment s aktuálním kódem a env proměnnými
+- [ ] Ověřit veřejný přístup bez cookie a jednu interní registraci: dokument v Outline, e-mail členovi i Core Teamu. Pak testovací registraci smazat podle postupu výše.
 
-## Postup budoucího zveřejnění (až po explicitním schválení)
-
-1. Doplnit a schválit informace o zpracování osobních údajů (správce, právní základ, retence), zvýšit `PRIVACY_NOTICE_VERSION` a odstranit značku pracovní verze.
-2. Dokončit konfiguraci Outline, Resendu, Turnstile a Discordu. Na testovací kolekci ověřit celý tok včetně opakovaného odeslání a dokumentu s `id`.
-3. Zapnout `MEMBERSHIP_REGISTRATION_ENABLED=true`.
-4. Odstranit preview ochranu: z `src/proxy.ts` vyřadit `/membership*` a `/api/membership` z matcheru, odstranit volání `requirePreviewAccess()` ve stránkách a kontrolu session v `src/app/api/membership/route.ts` (ochranu nahradí Turnstile a WAF), odebrat `PreviewBar` a podmínky `showMembership` na veřejné stránce hackerspace. Pokud se náhled už nepoužije, smazat `/preview` a `src/lib/preview`.
-5. Povolit indexaci: odstranit `robots: previewRobots` z metadat a hlavičku `X-Robots-Tag`.
-6. Přidat stránky do sitemap (vznikne `src/app/sitemap.ts`) a do navigace a footeru.
-7. Zkontrolovat všechny integrace v produkci jednou interní registrací a pak ji podle postupu výše smazat.
+Discord webhook je volitelný. Stránky ani API nevyžadují žádné enable proměnné nebo preview heslo.
 
 ## Otevřené otázky před spuštěním registrací
 

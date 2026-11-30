@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { getRegistrationConfig } from "./config";
 
 const live = {
-  MEMBERSHIP_REGISTRATION_ENABLED: "true",
   OUTLINE_URL: "https://outline.example/",
   OUTLINE_API_KEY: "key",
   OUTLINE_MEMBERSHIP_COLLECTION_ID: "11111111-1111-4111-8111-111111111111",
@@ -13,9 +12,8 @@ const live = {
 const env = (values: Record<string, string>) => values as unknown as NodeJS.ProcessEnv;
 
 describe("registration config", () => {
-  it("is disabled by default", () => {
+  it("is disabled when integration configuration is missing", () => {
     expect(getRegistrationConfig(env({}))).toEqual({ mode: "disabled" });
-    expect(getRegistrationConfig(env({ ...live, MEMBERSHIP_REGISTRATION_ENABLED: "" }))).toEqual({ mode: "disabled" });
   });
 
   it("stays disabled when Outline or Turnstile is incomplete", () => {
@@ -39,9 +37,8 @@ describe("registration config", () => {
     expect(config.mode === "live" && config.discordWebhookUrl).toBeUndefined();
   });
 
-  it("never uses mock integrations outside next dev", () => {
-    expect(getRegistrationConfig(env({ ...live, NODE_ENV: "production", MEMBERSHIP_MOCK_INTEGRATIONS: "true" })).mode).toBe("live");
-    expect(getRegistrationConfig(env({ MEMBERSHIP_REGISTRATION_ENABLED: "true", NODE_ENV: "production", MEMBERSHIP_MOCK_INTEGRATIONS: "true" })).mode).toBe("disabled");
-    expect(getRegistrationConfig(env({ MEMBERSHIP_REGISTRATION_ENABLED: "true", NODE_ENV: "development", MEMBERSHIP_MOCK_INTEGRATIONS: "true" })).mode).toBe("mock");
+  it.each(["development", "production"])("uses live integrations even with a stale mock flag in %s", (nodeEnv) => {
+    expect(getRegistrationConfig(env({ ...live, NODE_ENV: nodeEnv, MEMBERSHIP_MOCK_INTEGRATIONS: "true" })).mode).toBe("live");
+    expect(getRegistrationConfig(env({ NODE_ENV: nodeEnv, MEMBERSHIP_MOCK_INTEGRATIONS: "true" })).mode).toBe("disabled");
   });
 });

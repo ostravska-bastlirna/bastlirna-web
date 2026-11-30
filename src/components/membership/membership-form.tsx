@@ -12,12 +12,12 @@ import {
 } from "@/lib/membership/schema";
 import type { MembershipApiResponse } from "@/lib/membership/api-types";
 import { ChoiceGroup, FormSection, formSectionId, TextField } from "./form-fields";
-import { checkboxClass, errorClass, hintClass } from "./field-styles";
+import { checkboxClass, errorClass } from "./field-styles";
 import { FormOutline } from "./form-outline";
 import { SuccessBanner } from "./success-banner";
 import { Turnstile } from "./turnstile";
 
-export type RegistrationStatus = "live" | "mock" | "disabled";
+export type RegistrationStatus = "live" | "disabled";
 
 type MembershipFormProps = {
   status: RegistrationStatus;
@@ -50,7 +50,6 @@ const ERROR_KEYS: Record<string, string> = {
   verification: "verification",
   disabled: "disabled",
   rate_limited: "rateLimited",
-  unauthorized: "unauthorized",
 };
 
 export const MembershipForm = ({ status, turnstileSiteKey, privacyHref }: MembershipFormProps) => {
@@ -142,7 +141,6 @@ export const MembershipForm = ({ status, turnstileSiteKey, privacyHref }: Member
           <h2 id="registrace" className="text-3xl leading-tight tracking-[-.05em] sm:text-4xl">{t("title")}</h2>
           <p id="registrace-uvod" className="max-w-[62ch] text-sm leading-7 text-foreground sm:text-base">{t("intro")}</p>
           {status === "disabled" && <p className="border-l-2 border-amber pl-4 text-sm leading-6 text-amber">{t("disabled")}</p>}
-          {status === "mock" && <p className="border-l-2 border-amber pl-4 text-sm leading-6 text-amber">{t("mock")}</p>}
         </div>
 
         {/* Honeypot: hidden from people and assistive tech, bots tend to fill it. */}
@@ -154,19 +152,18 @@ export const MembershipForm = ({ status, turnstileSiteKey, privacyHref }: Member
         <FormSection index={1} title={t("sections.basics")}>
           <div className="grid gap-6 md:grid-cols-2">
             <TextField id="name" label={t("fields.name")} required requiredLabel={required} autoComplete="nickname" maxLength={80} registration={register("name")} error={errorText(errors.name)} />
-            <TextField id="email" type="email" label={t("fields.email")} required requiredLabel={required} autoComplete="email" inputMode="email" maxLength={254} hint={t("fields.emailHint")} registration={register("email")} error={errorText(errors.email)} />
+            <TextField id="email" type="email" label={t("fields.email")} required requiredLabel={required} autoComplete="email" inputMode="email" maxLength={254} registration={register("email")} error={errorText(errors.email)} />
             <TextField id="discordUsername" label={t("fields.discordUsername")} required requiredLabel={required} autoComplete="off" maxLength={40} hint={t("fields.discordUsernameHint")} registration={register("discordUsername")} error={errorText(errors.discordUsername)} />
           </div>
         </FormSection>
 
         <FormSection index={2} title={t("sections.areas")}>
-          <ChoiceGroup id="areas" type="checkbox" legend={t("fields.areas")} hint={t("fields.areasHint")} required requiredLabel={required} options={options("areas", INVOLVEMENT_AREAS)} registration={register("areas")} error={errorText(errors.areas)}>
+          <ChoiceGroup id="areas" type="checkbox" legend={t("fields.areas")} required requiredLabel={required} options={options("areas", INVOLVEMENT_AREAS)} registration={register("areas")} error={errorText(errors.areas)}>
             {areas?.includes("other") && <TextField id="areasOther" label={t("fields.areasOther")} required requiredLabel={required} multiline maxLength={500} registration={register("areasOther")} error={errorText(errors.areasOther)} />}
           </ChoiceGroup>
         </FormSection>
 
         <FormSection index={3} title={t("sections.finance")}>
-          <p className={hintClass}>{t("fields.financeHint")}</p>
           <ChoiceGroup id="monthlyContribution" type="radio" legend={t("fields.monthlyContribution")} requiredLabel={required} options={options("monthly", MONTHLY_CONTRIBUTIONS)} registration={register("monthlyContribution")} error={errorText(errors.monthlyContribution)}>
             {monthly === "custom" && <TextField id="monthlyCustomAmount" type="number" inputMode="numeric" label={t("fields.monthlyCustomAmount")} required requiredLabel={required} registration={register("monthlyCustomAmount")} error={errorText(errors.monthlyCustomAmount)} className="max-w-xs" />}
           </ChoiceGroup>

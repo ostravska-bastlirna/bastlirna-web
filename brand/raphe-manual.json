@@ -17,7 +17,7 @@
       "Společné rozhodování o podobě komunity"
     ],
     "industry": "Komunita / maker space / technické meetupy",
-    "website": "https://bastlirna-ostrava.vantuch.dev",
+    "website": "https://www.ostravska-bastlirna.cz",
     "city": "Ostrava",
     "country": "CZ",
     "languages": ["cs"]
@@ -141,7 +141,7 @@
   "social": {
     "contentPillars": ["Setkání a program", "Projekty členů", "Dílna a know-how", "Ostrava a komunita", "Zákulisí Bastlírny"],
     "hashtags": ["#bastlirna", "#ostrava", "#maker", "#3dtisk", "#hardware", "#bastleni", "#diy"],
-    "mentions": ["Discord Bastlírny Ostrava – hlavní kanál komunity", "Web bastlirna-ostrava.vantuch.dev", "Autoři projektů jen se souhlasem", "Nevymýšlet účty ani neoznačovat nesouvisející firmy"],
+    "mentions": ["Discord Bastlírny Ostrava – hlavní kanál komunity", "Web www.ostravska-bastlirna.cz", "Autoři projektů jen se souhlasem", "Nevymýšlet účty ani neoznačovat nesouvisející firmy"],
     "platformNotes": "Instagram (stories, reels, příspěvky): černé pozadí, prompt nahoře (> ./bastlirna --mesto=ostrava), velký text malými písmeny, ditherovaný obrázek v okně editoru, jantarová pro termín. 0–5 hashtagů.\n\nDiscord: hlavní kanál. Oznámení krátce, tykání, termín a místo jen potvrzené.\n\nFacebook / LinkedIn: sdílení pozvánek na setkání a ukázek projektů, stejný vizuál, krátký text.\n\nVždy: čeština, výzva Přidej se na Discord, žádné vymyšlené detaily."
   },
   "customSections": []

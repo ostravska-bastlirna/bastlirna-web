@@ -54,17 +54,14 @@ export const registerMembership = async (input: unknown, deps: RegisterDeps): Pr
     return fail(400, "bad_request");
   }
 
-  if (config.mode === "live") {
-    const verify = deps.verifyTurnstile ?? defaultVerifyTurnstile;
-    if (!(await verify({ secret: config.turnstileSecret, token: data.turnstileToken, remoteIp: deps.remoteIp, idempotencyKey: submissionId }))) {
-      log("turnstile_failed", { submissionId });
-      return fail(403, "verification");
-    }
+  const verify = deps.verifyTurnstile ?? defaultVerifyTurnstile;
+  if (!(await verify({ secret: config.turnstileSecret, token: data.turnstileToken, remoteIp: deps.remoteIp, idempotencyKey: submissionId }))) {
+    log("turnstile_failed", { submissionId });
+    return fail(403, "verification");
   }
 
   const membershipId = await membershipIdFor(submissionId);
-  const outline = deps.outline ?? (config.mode === "live" ? createOutlineClient(config.outline) : undefined);
-  if (!outline) return fail(503, "unavailable");
+  const outline = deps.outline ?? createOutlineClient(config.outline);
 
   let document: { url: string } | undefined;
   let alreadyExisted = false;
@@ -102,8 +99,8 @@ export const registerMembership = async (input: unknown, deps: RegisterDeps): Pr
   // A repeated request for an already stored registration does not notify again (Discord has no idempotency).
   if (!alreadyExisted) {
     const documentUrl = outline.documentUrl(document);
-    const context: NotificationContext = { membershipId, documentUrl, createdAt: now(), data, contactEmail: config.mode === "live" ? config.contactEmail : undefined };
-    const send = deps.sendNotifications ?? (config.mode === "live" ? (ctx: NotificationContext) => defaultSendNotifications(ctx, { resend: config.resend, discordWebhookUrl: config.discordWebhookUrl }) : async () => []);
+    const context: NotificationContext = { membershipId, documentUrl, createdAt: now(), data, contactEmail: config.contactEmail };
+    const send = deps.sendNotifications ?? ((ctx: NotificationContext) => defaultSendNotifications(ctx, { resend: config.resend, discordWebhookUrl: config.discordWebhookUrl }));
     const results: { name: string; ok: boolean; status?: number; skipped?: boolean }[] = await send(context).catch(() => [{ name: "notifications", ok: false }]);
     for (const result of results) log(result.ok ? "notification_done" : "notification_failed", { submissionId, membershipId, notification: result.name, status: result.status, skipped: result.skipped });
   }

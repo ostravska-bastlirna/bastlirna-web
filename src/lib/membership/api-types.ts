@@ -5,7 +5,6 @@ export type MembershipErrorCode =
   | "payload_too_large"
   | "validation"
   | "verification"
-  | "unauthorized"
   | "disabled"
   | "rate_limited"
   | "unavailable";

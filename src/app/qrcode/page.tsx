@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 
-const SITE_URL = "https://bastlirna-ostrava.vantuch.dev";
+const SITE_URL = "https://www.ostravska-bastlirna.cz";
 
 export const generateMetadata = async () => ({ title: (await getTranslations("qr"))("pageTitle") });
 

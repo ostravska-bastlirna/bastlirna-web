@@ -7,7 +7,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
   return {
     title: { default: t("name"), template: `%s | ${t("name")}` },
     description: t("description"),
-    metadataBase: new URL("https://bastlirna-ostrava.vantuch.dev"),
+    metadataBase: new URL("https://www.ostravska-bastlirna.cz"),
     openGraph: { title: t("name"), description: t("description"), locale: "cs_CZ", type: "website" },
   };
 };

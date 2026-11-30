@@ -5,8 +5,8 @@
 
 const MONO = "'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace";
 const C = { background: "#05080c", surface: "#0b1219", border: "#1c5a72", primary: "#2fd6ff", amber: "#f3b21b", text: "#f0f1ed", muted: "#a9b3bf" };
-const SITE_URL = "https://bastlirna-ostrava.vantuch.dev";
-const SITE_LABEL = "bastlirna-ostrava.vantuch.dev";
+const SITE_URL = "https://www.ostravska-bastlirna.cz";
+const SITE_LABEL = "www.ostravska-bastlirna.cz";
 
 type Layout = { title: string; preheader: string; prompt: string; body: string; footer: string };
 

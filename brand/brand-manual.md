@@ -3,7 +3,7 @@
 ## Kdo jsme
 Bastlírna Ostrava je komunita lidí, kteří v Ostravě staví věci a chtějí se pravidelně potkávat nad vlastními projekty. Jde o pokus o setkávání napříč obory: ukazovat rozdělané věci, pomáhat si a učit se od sebe. Nejdřív lidé a projekty – prostor nebo společný lab má smysl až ve chvíli, kdy ho komunita opravdu potřebuje.
 
-- Web: https://bastlirna-ostrava.vantuch.dev
+- Web: https://www.ostravska-bastlirna.cz
 - Hlavní kanál komunity: Discord (pozvánka se doplní; nikdy nevymýšlet odkaz)
 - Témata: HW | 3D tisk | dev | DevOps | AI | design
 - Jazyk: pouze čeština

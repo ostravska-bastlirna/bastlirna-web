@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PreviewBar } from "@/components/shared/preview-bar";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { PRIVACY_NOTICE_VERSION } from "@/lib/membership/schema";
-import { previewRobots, requirePreviewAccess } from "@/lib/preview/guard";
 
 export const dynamic = "force-dynamic";
 
-export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations("privacy"))("pageTitle"), robots: previewRobots });
+export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations("privacy"))("pageTitle") });
 
 // Sections whose content is a legal decision the Core Team has not made yet. Shown as open, never invented.
 const OPEN_SECTIONS = new Set(["controller", "legalBasis", "retention"]);
-const SECTIONS = ["controller", "data", "purpose", "legalBasis", "access", "processors", "retention", "rights", "analytics"] as const;
+const SECTIONS = ["controller", "data", "purpose", "legalBasis", "access", "processors", "turnstile", "retention", "rights", "analytics"] as const;
 
 export default async function PrivacyPage() {
-  await requirePreviewAccess();
   const t = await getTranslations("privacy");
 
   return (
     <main className="bg-background text-foreground">
-      <PreviewBar />
       <SiteHeader />
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
         <TerminalRule />
@@ -35,6 +31,11 @@ export default async function PrivacyPage() {
                 {t(`sections.${key}.text`)}
                 {OPEN_SECTIONS.has(key) && <span className="ml-2 text-amber">[{t("todo")}]</span>}
               </p>
+              {key === "turnstile" && (
+                <a href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm leading-7 text-primary underline underline-offset-4 hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                  {t("sections.turnstile.link")} <span className="text-muted">({t("sections.turnstile.newTab")})</span>
+                </a>
+              )}
             </section>
           ))}
         </div>

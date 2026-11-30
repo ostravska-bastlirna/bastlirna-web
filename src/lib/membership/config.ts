@@ -19,16 +19,12 @@ export type ResendConfig = {
 
 export type RegistrationConfig =
   | { mode: "disabled" }
-  | { mode: "mock" }
   | { mode: "live"; outline: OutlineConfig; turnstileSecret: string; resend?: ResendConfig; discordWebhookUrl?: string; contactEmail?: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 // Accepts "Name <a@b.cz>" or "a@b.cz".
 const FROM = /^(?:[^<>\r\n]{1,80} <[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/;
-
-/** Mocked integrations only ever run under `next dev`, never in a production build. */
-export const isMockAllowed = (env: NodeJS.ProcessEnv = process.env) => env.NODE_ENV === "development" && env.MEMBERSHIP_MOCK_INTEGRATIONS === "true";
 
 export const getContactEmail = (env: NodeJS.ProcessEnv = process.env) => {
   const value = env.MEMBERSHIP_CONTACT_EMAIL?.trim();
@@ -69,12 +65,10 @@ const getDiscordWebhookUrl = (env: NodeJS.ProcessEnv) => {
 };
 
 /**
- * Registrations stay off unless MEMBERSHIP_REGISTRATION_ENABLED is "true" and Outline plus Turnstile are configured.
+ * Registrations are available when Outline and Turnstile are configured.
  * Resend and Discord are optional; a missing one only skips that notification.
  */
 export const getRegistrationConfig = (env: NodeJS.ProcessEnv = process.env): RegistrationConfig => {
-  if (env.MEMBERSHIP_REGISTRATION_ENABLED !== "true") return { mode: "disabled" };
-  if (isMockAllowed(env)) return { mode: "mock" };
   const outline = getOutlineConfig(env);
   const turnstileSecret = env.TURNSTILE_SECRET_KEY?.trim();
   if (!outline || !turnstileSecret) return { mode: "disabled" };

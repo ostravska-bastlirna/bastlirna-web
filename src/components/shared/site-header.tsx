@@ -13,6 +13,7 @@ export const SiteHeader = async () => {
         <nav className="flex items-center gap-4 text-xs sm:text-sm md:gap-7" aria-label={t("label")}>
           <Link className="hidden text-white/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:block" href="/#o-bastlirne">{t("about")}</Link>
           <Link className="text-white/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/hackerspace">{t("hackerspace")}</Link>
+          <Link className="text-white/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/membership">{t("membership")}</Link>
           <Link className="text-white/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="/qrcode">{t("qr")}</Link>
           <SocialLinks />
         </nav>

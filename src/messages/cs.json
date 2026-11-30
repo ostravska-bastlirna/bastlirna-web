@@ -10,6 +10,8 @@
     "homeLabel": "Ostravská Bastlírna – úvod",
     "about": "O Bastlírně",
     "hackerspace": "Hackerspace",
+    "membership": "Členství",
+    "privacy": "Osobní údaje",
     "discord": "Přidat se na Discord",
     "github": "Ostravská Bastlírna na GitHubu",
     "linkedin": "Ostravská Bastlírna na LinkedInu",
@@ -48,21 +50,10 @@
     "pageTitle": "QR kód",
     "title": "bastlírna do telefonu",
     "description": "Naskenuj kód a otevři web Ostravské Bastlírny.",
-    "url": "bastlirna-ostrava.vantuch.dev",
+    "url": "www.ostravska-bastlirna.cz",
     "open": "otevřít web",
     "back": "zpět na úvod",
-    "alt": "QR kód vedoucí na bastlirna-ostrava.vantuch.dev"
-  },
-  "preview": {
-    "pageTitle": "Náhled",
-    "title": "neveřejný náhled",
-    "description": "Tahle část webu zatím není zveřejněná. Pro pokračování zadej heslo k náhledu.",
-    "password": "Heslo k náhledu",
-    "submit": "Pokračovat",
-    "wrong": "Heslo nesedí. Zkus to znovu.",
-    "limit": "Příliš mnoho pokusů. Zkus to znovu za čtvrt hodiny.",
-    "badge": "neveřejný náhled",
-    "logout": "Ukončit náhled"
+    "alt": "QR kód vedoucí na www.ostravska-bastlirna.cz"
   },
   "hackerspace": {
     "pageTitle": "Hackerspace",
@@ -222,6 +213,12 @@
         "title": "Kdo nám s tím technicky pomáhá",
         "text": "Vercel (provoz webu), Cloudflare Turnstile (ochrana formuláře před roboty), self-hosted Outline (uložení registrace), Resend (potvrzovací e-mail) a Discord (interní upozornění Core Teamu bez finančních údajů a seznamu vybavení)."
       },
+      "turnstile": {
+        "title": "Ochrana formuláře před roboty",
+        "text": "K ochraně registračního formuláře používáme Cloudflare Turnstile. Služba zpracovává technické údaje, například IP adresu a informace o prohlížeči, aby rozlišila člověka od robota. Podrobnosti o zpracování údajů popisuje Cloudflare v dodatku k ochraně soukromí pro Turnstile.",
+        "link": "Cloudflare Turnstile Privacy Addendum",
+        "newTab": "otevře se v nové kartě"
+      },
       "retention": {
         "title": "Jak dlouho údaje držíme",
         "text": "Doba uchování registrací."
@@ -244,7 +241,6 @@
     "required": "povinné",
     "optional": "nepovinné",
     "disabled": "Registrace zatím nejsou spuštěné. Formulář si můžeš prohlédnout, odeslat ho ale zatím nejde.",
-    "mock": "Vývojový režim: integrace jsou simulované a nic se neodesílá.",
     "sections": {
       "basics": "Základní informace",
       "areas": "Oblasti zapojení",
@@ -257,14 +253,11 @@
     "fields": {
       "name": "Jméno nebo přezdívka",
       "email": "E-mail",
-      "emailHint": "Pošleme na něj jen potvrzení registrace.",
       "discordUsername": "Discord username",
       "discordUsernameHint": "Přes Discord se ti ozveme. Najdeš ho v nastavení účtu pod svým jménem.",
       "areas": "V čem se chceš zapojit?",
-      "areasHint": "Vyber alespoň jednu možnost.",
       "areasOther": "Upřesni, v čem dalším",
       "monthlyContribution": "S jakým pravidelným měsíčním příspěvkem od tebe můžeme počítat?",
-      "financeHint": "Finanční otázky jsou nepovinné.",
       "monthlyCustomAmount": "Vlastní měsíční částka (Kč)",
       "contributionConditions": "Za jakých podmínek jsi připraven finančně přispívat?",
       "contributionConditionsOther": "Popiš své podmínky",
@@ -367,8 +360,7 @@
       "verification": "Ověření proti robotům se nepovedlo. Zkus to prosím znovu.",
       "rateLimited": "Odesíláš příliš rychle. Počkej chvíli a zkus to znovu.",
       "disabled": "Registrace zatím nejsou spuštěné.",
-      "network": "Nepodařilo se spojit se serverem. Zkontroluj připojení a zkus to znovu, údaje zůstaly zachované.",
-      "unauthorized": "Platnost náhledu vypršela. Obnov stránku a přihlas se znovu."
+      "network": "Nepodařilo se spojit se serverem. Zkontroluj připojení a zkus to znovu, údaje zůstaly zachované."
     },
     "submit": "Zapojit se do Bastlírny",
     "submitting": "Odesílám registraci…",

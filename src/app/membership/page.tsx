@@ -3,18 +3,16 @@ import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { MembershipForm, type RegistrationStatus } from "@/components/membership/membership-form";
-import { PreviewBar } from "@/components/shared/preview-bar";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { getRegistrationConfig, getTurnstileSiteKey } from "@/lib/membership/config";
-import { previewRobots, requirePreviewAccess } from "@/lib/preview/guard";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations("membership");
-  return { title: t("pageTitle"), description: t("metaDescription"), robots: previewRobots, alternates: { canonical: "/membership" } };
+  return { title: t("pageTitle"), description: t("metaDescription"), alternates: { canonical: "/membership" } };
 };
 
 // "available" marks what the community already does today; everything else is planned and not guaranteed.
@@ -28,7 +26,6 @@ const VALUES = [
 ] as const;
 
 export default async function MembershipPage() {
-  await requirePreviewAccess();
   const t = await getTranslations("membership");
   const messages = await getMessages();
   const config = getRegistrationConfig();
@@ -37,7 +34,6 @@ export default async function MembershipPage() {
 
   return (
     <main className="bg-background text-foreground">
-      <PreviewBar />
       <SiteHeader />
 
       <section className="border-b border-primary/30 px-5 py-14 sm:px-8 lg:px-12 lg:py-24">
