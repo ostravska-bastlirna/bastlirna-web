@@ -23,6 +23,6 @@ The app escapes every value and sends `—` for empty ones (`templateVariables` 
 | File | Environment variable | Subject | Variables |
 |---|---|---|---|
 | `membership-confirmation.html` | `RESEND_TEMPLATE_MEMBERSHIP_CONFIRMATION_ID` | `Registrace do Ostravské Bastlírny` | `NAME`, `MEMBERSHIP_ID`, `CONTACT_NOTE` |
-| `membership-core-team.html` | `RESEND_TEMPLATE_MEMBERSHIP_CORE_TEAM_ID` | `Nová registrace aktivního člena` | `MEMBERSHIP_ID`, `NAME`, `DISCORD_USERNAME`, `AREAS`, `REGISTERED_AT`, `OUTLINE_URL` |
+| `membership-core-team.html` | `RESEND_TEMPLATE_MEMBERSHIP_CORE_TEAM_ID` | `Nová registrace aktivního člena` | `MEMBERSHIP_ID`, `NAME`, `DISCORD_USERNAME`, `REGISTERED_AT`, `OUTLINE_URL` |
 
 `membership-confirmation.html` goes to the person who registered, right after the registration is stored in Outline. `membership-core-team.html` goes to `MEMBERSHIP_NOTIFICATION_EMAIL`. Neither contains amounts, equipment or the member's e-mail address.

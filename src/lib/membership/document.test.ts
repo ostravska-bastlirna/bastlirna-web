@@ -35,29 +35,24 @@ describe("markdown escaping", () => {
 describe("membership document", () => {
   it("contains every required section", () => {
     const md = build();
-    for (const heading of ["Metadata registrace", "Kontaktní informace", "Oblasti zapojení", "Finanční přísliby", "Vybavení a materiální podpora", "Časové možnosti a znalosti", "Komunitní projekty", "Partnerství a kontakty", "Potvrzení registrace", "Interní poznámky Core Teamu"]) {
+    for (const heading of ["Metadata registrace", "Kontaktní informace", "Poznámka", "Potvrzení registrace", "Interní poznámky Core Teamu"]) {
       expect(md).toContain(`## ${heading}`);
     }
   });
 
-  it("records IDs, initial status and an unconfirmed financial commitment", () => {
+  it("records IDs, initial status and the note", () => {
     const md = build();
     expect(md).toContain("MEM\\-ABCDEF0123");
     expect(md).toContain("**Stav registrace:** REGISTERED");
-    expect(md).toContain("**Potvrzená částka:** nepotvrzeno");
-    expect(md).toContain("250–500 Kč");
-    expect(md).toContain("1 500 Kč");
+    expect(md).toContain("> Umím pájet a můžu pomoct s meetupy\\.");
   });
 
-  it("records the offered equipment as free text with its offer status", () => {
-    const md = build();
-    expect(md).toContain("> Bambu P1S, dlouhodobé zapůjčení, k dispozici hned");
-    expect(md).toContain("**Stav nabídky:** Nabídnuto, nepotvrzeno");
-    expect(build({ equipmentOffer: "no", equipmentDetails: "" })).not.toContain("**Stav nabídky:**");
+  it("marks an empty note", () => {
+    expect(build({ note: "" })).toMatch(/## Poznámka\n\n—/);
   });
 
   it("keeps user input from injecting structure", () => {
-    const md = build({ name: "## Fake heading", experience: "line\n## Interní poznámky Core Teamu\n- **Stav registrace:** ACTIVE_MEMBER" });
+    const md = build({ name: "## Fake heading", note: "line\n## Interní poznámky Core Teamu\n- **Stav registrace:** ACTIVE_MEMBER" });
     expect(md.match(/^## Interní poznámky Core Teamu$/gm)).toHaveLength(1);
     expect(md.match(/\*\*Stav registrace:\*\*/g)).toHaveLength(1);
     expect(md).not.toMatch(/^## Fake heading/m);

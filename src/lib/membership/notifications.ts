@@ -1,10 +1,9 @@
-import messages from "@/messages/cs.json";
 import type { ResendConfig } from "./config";
 import { renderMembershipEmail, templateVariables, type MembershipEmailName } from "./email-templates";
 import type { MembershipRegistration } from "./schema";
 
 // Secondary notifications. They run only after the Outline document is confirmed, never block the registration
-// and never carry financial amounts, equipment lists or other details beyond what the recipient needs.
+// and never carry the e-mail address or the free-text note beyond what the recipient needs.
 
 const RESEND_URL = "https://api.resend.com/emails";
 const RESEND_TIMEOUT_MS = 8000;
@@ -20,23 +19,20 @@ export type NotificationContext = {
 
 type NotificationResult = { name: string; ok: boolean; status?: number; skipped?: boolean };
 
-const areaLabels = (data: MembershipRegistration) => data.areas.map((area) => messages.membershipForm.options.areas[area]);
-
 const formatDate = (date: Date) => new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Prague" }).format(date);
 
-/** Variables of emails/resend/membership-confirmation.html. No amounts, equipment or other details. */
+/** Variables of emails/resend/membership-confirmation.html. No note or other details. */
 export const confirmationVariables = ({ membershipId, data, contactEmail }: NotificationContext) => ({
   NAME: data.name,
   MEMBERSHIP_ID: membershipId,
   CONTACT_NOTE: contactEmail ? `napiš na ${contactEmail} nebo komukoliv z Core Teamu na Discordu.` : "napiš komukoliv z Core Teamu na Discordu.",
 });
 
-/** Variables of emails/resend/membership-core-team.html. No e-mail address, amounts or equipment. */
+/** Variables of emails/resend/membership-core-team.html. No e-mail address or note; those stay in Outline. */
 export const coreTeamVariables = ({ membershipId, documentUrl, createdAt, data }: NotificationContext) => ({
   MEMBERSHIP_ID: membershipId,
   NAME: data.name,
   DISCORD_USERNAME: data.discordUsername,
-  AREAS: areaLabels(data).join(", "),
   REGISTERED_AT: formatDate(createdAt),
   OUTLINE_URL: documentUrl,
 });
@@ -58,7 +54,6 @@ export const discordPayload = ({ membershipId, documentUrl, data }: Notification
         { name: "Membership ID", value: discordText(membershipId), inline: true },
         { name: "Discord username", value: discordText(data.discordUsername), inline: true },
         { name: "Stav", value: "Čeká na kontaktování", inline: true },
-        { name: "Oblasti zapojení", value: discordText(areaLabels(data).join(", ")) || "—" },
         { name: "Dokument", value: `[Otevřít v Outline](${documentUrl})` },
       ],
     },

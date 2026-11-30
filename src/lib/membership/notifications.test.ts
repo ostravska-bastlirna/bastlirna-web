@@ -21,11 +21,11 @@ const recorder = (status: (url: string) => number | Error) =>
   }) as unknown as typeof fetch & ReturnType<typeof vi.fn>;
 
 describe("notification content", () => {
-  it("keeps financial amounts and equipment out of e-mails and Discord", () => {
+  it("keeps the note out of e-mails and Discord", () => {
     const ctx = context();
     const texts = [confirmationEmail(ctx).text, confirmationEmail(ctx).html, coreTeamEmail(ctx).text, coreTeamEmail(ctx).html, JSON.stringify(discordPayload(ctx))];
     for (const text of texts) {
-      expect(text).not.toMatch(/250–500|1500|1 500|Bambu/);
+      expect(text).not.toContain("pájet");
     }
   });
 

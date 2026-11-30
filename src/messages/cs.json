@@ -197,7 +197,7 @@
       },
       "data": {
         "title": "Jaké údaje sbíráme",
-        "text": "Jméno nebo přezdívku, e-mail, Discord username a to, co sám uvedeš ve formuláři: oblasti zapojení, nabízené finanční příspěvky, nabízené vybavení, časové možnosti, znalosti a nápady. Nesbíráme sériová čísla ani adresy uložení vybavení."
+        "text": "Jméno nebo přezdívku, e-mail, Discord username a nepovinnou poznámku, pokud ji ve formuláři vyplníš."
       },
       "purpose": {
         "title": "Proč je sbíráme",
@@ -239,122 +239,29 @@
   "membershipForm": {
     "title": "Registrace aktivního člena",
     "intro": "Tento formulář je určen lidem, kteří se chtějí aktivně podílet na budování Ostravské Bastlírny. Uveď, s čím od tebe můžeme reálně počítat při plánování dalšího rozvoje komunity.",
-    "legalNote": "Odesláním formuláře nevzniká právně vymahatelná povinnost platit příspěvky, darovat majetek ani formální členství ve spolku. Své možnosti s tebou potvrdíme osobně.",
+    "notOnlyTech": "Bastlírna není jen o technologiích. Hledáme také lidi, kteří nám pomohou s organizací akcí, komunikací, tvorbou obsahu, rozvojem komunity nebo společnými projekty.",
     "required": "povinné",
     "optional": "nepovinné",
     "disabled": "Registrace zatím nejsou spuštěné. Formulář si můžeš prohlédnout, odeslat ho ale zatím nejde.",
     "sections": {
-      "basics": "Základní informace",
-      "areas": "Oblasti zapojení",
-      "finance": "Finanční příspěvek",
-      "equipment": "Vybavení a materiální podpora",
-      "time": "Časové možnosti a znalosti",
-      "projects": "Komunitní projekty a další možnosti",
-      "confirm": "Potvrzení"
+      "basics": "Základní informace"
     },
     "fields": {
       "name": "Jméno nebo přezdívka",
       "email": "E-mail",
       "discordUsername": "Discord username",
       "discordUsernameHint": "Přes Discord se ti ozveme. Najdeš ho v nastavení účtu pod svým jménem.",
-      "areas": "V čem se chceš zapojit?",
-      "areasOther": "Upřesni, v čem dalším",
-      "monthlyContribution": "S jakým pravidelným měsíčním příspěvkem od tebe můžeme počítat?",
-      "monthlyCustomAmount": "Vlastní měsíční částka (Kč)",
-      "contributionConditions": "Za jakých podmínek jsi připraven finančně přispívat?",
-      "contributionConditionsOther": "Popiš své podmínky",
-      "oneTimeContribution": "Jednorázový příspěvek (Kč)",
-      "oneTimeContributionHint": "Pokud můžeš přispět jednorázově, uveď částku. Nezávisí na měsíčním příspěvku.",
-      "equipmentOffer": "Máš vlastní vybavení nebo nábytek, který bys byl připraven poskytnout Bastlírně?",
-      "equipmentDetails": "Co můžeš nabídnout?",
-      "equipmentHint": "Stačí volně popsat: co to je, kolik kusů, v jakém stavu a jestli to chceš darovat, zapůjčit, nebo se domluvit. Nesbíráme sériová čísla ani adresy uložení.",
-      "timeCommitment": "Kolik času můžeš pravidelně věnovat budování Bastlírny?",
-      "skills": "Technologické znalosti a oblasti zájmu",
-      "skillsOther": "Jaké další znalosti nebo zájmy?",
-      "experience": "Jakými konkrétními znalostmi nebo zkušenostmi můžeš komunitě přispět?",
-      "projectsInterest": "Na jakých společných projektech bys chtěl pracovat?",
-      "projectIdea": "Máš vlastní nápad na komunitní projekt?",
-      "partnerContacts": "Máš kontakt na potenciální prostory, partnery nebo sponzory?",
-      "otherContribution": "Je něco dalšího, čím můžeš Bastlírně přispět?",
-      "commitment": "Potvrzuji, že mám skutečný zájem aktivně se zapojit do budování Ostravské Bastlírny a uvedené možnosti příspěvků odpovídají tomu, co jsem připraven komunitě poskytnout.",
+      "note": "Poznámka",
+      "notePlaceholder": "Napiš, v čem se vyznáš a co tě zajímá: technologie, se kterými máš zkušenosti (elektronika, embedded, 3D tisk, software, Linux, sítě…), na čem zrovna pracuješ nebo jaký projekt bys chtěl rozjet. Chceš-li pomoct i s organizací akcí nebo komunikací, napiš to sem taky.",
       "privacy": "Údaje z formuláře uvidí jen pověření organizátoři z Core Teamu. Použijeme je k tomu, abychom tě kontaktovali a domluvili se na tvém zapojení. Podrobnosti najdeš v informacích o zpracování osobních údajů.",
       "privacyLink": "Informace o zpracování osobních údajů",
       "website": "Nevyplňuj toto pole"
-    },
-    "options": {
-      "areas": {
-        "hackerspace": "Budování vlastního hackerspacu",
-        "projects": "Společné technologické projekty",
-        "infrastructure": "Správa komunitní infrastruktury",
-        "events": "Organizace meetupů a workshopů",
-        "financial": "Finanční podpora",
-        "equipment": "Poskytnutí vybavení",
-        "spaces": "Hledání prostor a partnerů",
-        "promotion": "Propagace a tvorba obsahu",
-        "other": "Jiné"
-      },
-      "monthly": {
-        "none": "Zatím nemohu přispívat finančně",
-        "upTo250": "Do 250 Kč",
-        "250to500": "250–500 Kč",
-        "500to750": "500–750 Kč",
-        "750to1000": "750–1 000 Kč",
-        "1000to1500": "1 000–1 500 Kč",
-        "over1500": "Více než 1 500 Kč",
-        "custom": "Vlastní částka"
-      },
-      "conditions": {
-        "now": "Již nyní na rozvoj komunity",
-        "ownSpace": "Až budeme mít vlastní prostor",
-        "regularAccess": "Při pravidelném přístupu do prostoru",
-        "sharedEquipment": "Při dostupnosti sdíleného vybavení",
-        "projects": "Na konkrétní komunitní projekty",
-        "infrastructure": "Na komunitní digitální infrastrukturu",
-        "other": "Jiné podmínky"
-      },
-      "equipmentOffer": {
-        "yes": "Ano",
-        "no": "Ne",
-        "unsure": "Zatím nevím"
-      },
-      "time": {
-        "occasional": "Příležitostně",
-        "1to2": "1–2 hodiny týdně",
-        "3to5": "3–5 hodin týdně",
-        "6to10": "6–10 hodin týdně",
-        "over10": "Více než 10 hodin týdně"
-      },
-      "skills": {
-        "software": "Software development",
-        "aiMl": "AI / ML",
-        "linux": "Linux",
-        "devops": "DevOps",
-        "selfHosting": "Self-hosting",
-        "cybersecurity": "Cybersecurity",
-        "networking": "Networking",
-        "electronics": "Elektronika",
-        "embedded": "Embedded",
-        "robotics": "Robotika",
-        "printing3d": "3D tisk",
-        "hardware": "Hardware",
-        "design": "Design",
-        "organization": "Organizace",
-        "business": "Business a partnerství",
-        "science": "Věda a výzkum",
-        "other": "Jiné"
-      }
     },
     "errors": {
       "required": "Tohle pole je potřeba vyplnit.",
       "tooLong": "Text je moc dlouhý.",
       "email": "Zadej platný e-mail.",
       "discordUsername": "Discord username má 2–32 znaků: písmena, číslice, tečky a podtržítka.",
-      "areasRequired": "Vyber alespoň jednu oblast.",
-      "confirmRequired": "Bez tohoto potvrzení registraci nepřijmeme.",
-      "number": "Zadej celé číslo.",
-      "min1": "Zadej alespoň 1.",
-      "tooBig": "Číslo je moc velké.",
-      "equipmentRequired": "Popiš prosím, co můžeš nabídnout, nebo zvol jinou odpověď.",
       "invalid": "Neplatná hodnota.",
       "summary": "Formulář obsahuje chyby. Oprav prosím označená pole.",
       "turnstile": "Potvrď prosím, že nejsi robot.",
@@ -372,10 +279,6 @@
       "nextTitle": "Co bude následovat?",
       "steps": "Core Team projde tvoji registraci.|Někdo z Core Teamu tě kontaktuje prostřednictvím Discordu.|Společně potvrdíme možnosti tvého zapojení.|Propojíme tě s příslušnými lidmi, projekty a pracovními skupinami.",
       "status": "[ok] registrace uložena"
-    },
-    "outline": {
-      "label": "Sekce formuláře",
-      "title": "obsah formuláře"
     }
   }
 }

@@ -57,9 +57,9 @@ describe("registerMembership", () => {
 
   it("returns field errors for invalid input without touching Outline", async () => {
     const { deps, outline } = setup();
-    const result = await registerMembership(validInput({ email: "x", areas: [] }), deps);
+    const result = await registerMembership(validInput({ email: "x", discordUsername: "a" }), deps);
     expect(result.status).toBe(422);
-    expect(result.body).toEqual({ ok: false, error: { code: "validation", fields: { email: "email", areas: "areasRequired" } } });
+    expect(result.body).toEqual({ ok: false, error: { code: "validation", fields: { email: "email", discordUsername: "discordUsername" } } });
     expect(outline.verifyTarget).not.toHaveBeenCalled();
   });
 
