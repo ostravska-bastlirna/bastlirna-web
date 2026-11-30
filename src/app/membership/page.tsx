@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { MembershipForm, type RegistrationStatus } from "@/components/membership/membership-form";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { getRegistrationConfig, getTurnstileSiteKey } from "@/lib/membership/config";
@@ -82,6 +83,7 @@ export default async function MembershipPage() {
           </NextIntlClientProvider>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

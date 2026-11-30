@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { PollResults } from "@/components/hackerspace/poll-results";
 import { Roadmap } from "@/components/hackerspace/roadmap";
 import { StatusCard } from "@/components/hackerspace/status-card";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { Button } from "@/components/ui/button";
@@ -94,6 +95,7 @@ export default async function HackerspacePage() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,11 +1,9 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LogoMark } from "@/components/shared/logo-mark";
 import { DiscordAction } from "@/components/shared/discord-action";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
-import { SocialLinks } from "@/components/shared/social-links";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { Button } from "@/components/ui/button";
 import { getUpcomingEvents } from "@/data/events";
@@ -83,7 +81,6 @@ type HomePageProps = {
 export const HomePage = async ({ inviteUrl, eventUrl, calendarUrl }: HomePageProps) => {
   const upcomingEvents = getUpcomingEvents();
   const t = await getTranslations("home");
-  const nav = await getTranslations("nav");
   const site = await getTranslations("site");
   const prompt = t("prompt");
   const topics = t("topics").split("|").map((topic) => topic.trim());
@@ -107,7 +104,7 @@ export const HomePage = async ({ inviteUrl, eventUrl, calendarUrl }: HomePagePro
             </div>
           </div>
 
-          <figure className={`${styles.window} relative m-0 w-full max-w-[520px] justify-self-center lg:justify-self-end`}>
+          <figure className={`${styles.window} relative m-0 hidden w-full sm:block max-w-[520px] justify-self-center lg:justify-self-end`}>
             <CircuitTrace />
             <div className={`${styles.windowBar} flex items-center gap-3 px-3 py-2 text-[11px] text-muted`} aria-hidden="true">
               <span className="flex gap-1.5"><span className={styles.dot} /><span className={styles.dot} /><span className={styles.dot} /></span>
@@ -141,23 +138,7 @@ export const HomePage = async ({ inviteUrl, eventUrl, calendarUrl }: HomePagePro
         </div>
       </section>
 
-      <footer className="border-t border-primary/40 bg-surface px-5 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-9 lg:flex-row lg:items-end">
-          <div>
-            <LogoMark className="mb-8 h-12 w-16" />
-            <p className="text-xs text-primary sm:text-sm" aria-hidden="true">$ {t("footerPrompt")}<span className={styles.cursor} /></p>
-            <h2 className="mt-6 max-w-[25ch] text-2xl leading-tight sm:text-3xl">{t("footerTitle")}</h2>
-            <p className="mt-4 max-w-[55ch] text-sm leading-7 text-muted">{t("footerText")}</p>
-            <a href="mailto:hello@ostravska-bastlirna.cz" className="mt-4 inline-flex min-h-12 max-w-full items-center break-all text-sm text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">hello@ostravska-bastlirna.cz</a>
-          </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/membership" className="inline-flex min-h-12 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{nav("membership")}</Link>
-            <Link href="/membership/osobni-udaje" className="inline-flex min-h-12 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{nav("privacy")}</Link>
-            <SocialLinks variant="footer" />
-            <DiscordAction inviteUrl={inviteUrl} variant="outline" />
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 };

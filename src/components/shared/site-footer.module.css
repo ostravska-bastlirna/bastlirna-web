@@ -1,0 +1,11 @@
+.cursor {
+  display: inline-block;
+  width: .55em;
+  height: .9em;
+  margin-left: .08em;
+  vertical-align: -.06em;
+  background: var(--color-primary);
+  animation: blink 1.05s steps(1, end) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }

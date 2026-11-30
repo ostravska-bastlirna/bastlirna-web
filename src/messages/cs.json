@@ -19,7 +19,9 @@
     "facebook": "Ostravská Bastlírna na Facebooku",
     "youtube": "Ostravská Bastlírna na YouTube",
     "qr": "QR kód",
-    "home": "Zpět na úvod"
+    "home": "Zpět na úvod",
+    "menuOpen": "Otevřít menu",
+    "menuClose": "Zavřít menu"
   },
   "home": {
     "prompt": "./bastlirna --mesto=ostrava",

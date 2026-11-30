@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
 import { TerminalRule } from "@/components/shared/terminal-rule";
 import { PRIVACY_NOTICE_VERSION } from "@/lib/membership/schema";
@@ -38,6 +39,7 @@ export default async function PrivacyPage() {
         </div>
         <Link href="/membership#registrace" className="mt-12 inline-flex min-h-12 items-center border-b border-primary/60 text-sm text-primary hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><span aria-hidden="true" className="mr-2">←</span>{t("back")}</Link>
       </article>
+      <SiteFooter />
     </main>
   );
 }
