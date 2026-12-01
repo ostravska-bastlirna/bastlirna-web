@@ -22,7 +22,7 @@ Volitelně `EVENT_URL` (https odkaz na detail nejbližší akce, např. událost
 
 ## Akce
 
-Akce se zapisují do `src/data/events.json` (typ `Event` v `src/data/events.ts`): `title`, `date` (`YYYY-MM-DD`), volitelně `start` a `end` (`HH:MM`, pražský čas), `place` a `url` (registrace na konkrétní akci). Sekce „následující akce“ ukazuje jen akce, které ještě neskončily. Odkazy u jednotlivých akcí používají jejich `url`; úvod a tlačítko pod seznamem vedou do kalendáře z `LUMA_CALENDAR_URL`. Kalendář je dostupný i při prázdném seznamu akcí. Stránka se obnovuje nejpozději minutu po konci akce; bez `end` se akce skryje po půlnoci.
+Akce se načítají živě z veřejného iCal feedu kalendáře na Lumě (`LUMA_ICS_URL` v `src/data/events.ts`), na webu se nic ručně nezapisuje. Sekce „následující akce“ ukazuje nejbližší tři akce, které ještě neskončily; zrušené akce vynechá. Název, čas (pražský), místo (první část adresy na Lumě) a odkaz na registraci se berou z Lumy. Feed se stahuje nejvýš jednou za 5 minut a stránka se obnovuje nejpozději minutu po konci akce. Když Luma neodpoví, sekce ukáže prázdný stav s odkazem na kalendář. Úvod a tlačítko pod seznamem vedou do kalendáře z `LUMA_CALENDAR_URL`.
 
 ## Hackerspace a členství
 

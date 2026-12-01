@@ -79,7 +79,7 @@ type HomePageProps = {
 };
 
 export const HomePage = async ({ inviteUrl, eventUrl, calendarUrl }: HomePageProps) => {
-  const upcomingEvents = getUpcomingEvents();
+  const upcomingEvents = await getUpcomingEvents();
   const t = await getTranslations("home");
   const site = await getTranslations("site");
   const prompt = t("prompt");
