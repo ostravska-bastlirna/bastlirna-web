@@ -1,8 +1,11 @@
 // External community links come from the environment so invitations never land in the repository.
 
+// The club's own subdomain redirects to the current invite, so the invite can change without a redeploy.
+const DISCORD_INVITE_PREFIXES = ["https://discord.gg/", "https://discord.com/invite/", "https://discord.ostravska-bastlirna.cz"];
+
 export const getDiscordInviteUrl = () => {
   const url = process.env.DISCORD_INVITE_URL;
-  return url?.startsWith("https://discord.gg/") || url?.startsWith("https://discord.com/invite/") ? url : undefined;
+  return url && DISCORD_INVITE_PREFIXES.some((prefix) => url === prefix || url.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`)) ? url : undefined;
 };
 
 export const getGithubUrl = () => {

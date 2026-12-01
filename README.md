@@ -12,7 +12,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Do `DISCORD_INVITE_URL` v `.env.local` vložte pozvánku ve tvaru `https://discord.gg/...` nebo `https://discord.com/invite/...`. Bez platného odkazu stránka zobrazí informaci, že pozvánka přibude. Nasazení musí mít stejnou proměnnou prostředí.
+Do `DISCORD_INVITE_URL` v `.env.local` vložte pozvánku ve tvaru `https://discord.gg/...` nebo `https://discord.com/invite/...`, případně vlastní přesměrování `https://discord.ostravska-bastlirna.cz` (Cloudflare redirect na aktuální pozvánku). Bez platného odkazu stránka zobrazí informaci, že pozvánka přibude. Nasazení musí mít stejnou proměnnou prostředí.
 
 Do `LUMA_CALENDAR_URL` v `.env.local` vložte URL kalendáře organizace, např. `https://luma.com/ostravska-bastlirna` (podporuje i `https://lu.ma/...`). Tlačítko „Registrace na setkání“ v úvodu i „Kalendář všech akcí“ pod následujícími akcemi používají tuto stejnou proměnnou. Bez platné URL se obě tlačítka skryjí. Proměnnou nastavte také při nasazení.
 
