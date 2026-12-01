@@ -1,0 +1,73 @@
+{
+  "defaults": {
+    "time": "18–21 h",
+    "venue": "Quest Lounge Ostrava",
+    "venueAddress": "Quest Lounge (28. října 272, Mariánské Hory)",
+    "registrationUrl": "https://www.ostravska-bastlirna.cz/akce",
+    "program": [
+      "prezentace vlastních projektů",
+      "sdílení zkušeností a nápadů",
+      "seznámení s dalšími tvůrci",
+      "společné budování bastlírny"
+    ]
+  },
+  "templates": [
+    {
+      "slug": "meetup-discord-event",
+      "name": "Meetup – Discord event cover",
+      "description": "Cover of a Discord scheduled event. The event list crops to about 4.6:1 around the centre, so title, date and logo stay in the safe zone; the prompt line may be cut off there.",
+      "platform": "discord",
+      "width": 800,
+      "height": 320,
+      "scale": 2,
+      "outputFormat": "png",
+      "safeZone": { "top": 73, "right": 75, "bottom": 73, "left": 75, "note": "Event list crop (about 4.6:1)." },
+      "html": "meetup-discord-event.html",
+      "output": "discord-event.png"
+    },
+    {
+      "slug": "meetup-square",
+      "name": "Meetup – square post with program",
+      "description": "1080 × 1080 post for Instagram, Facebook, LinkedIn and Luma.",
+      "platform": "instagram",
+      "width": 1080,
+      "height": 1080,
+      "scale": 1,
+      "outputFormat": "png",
+      "safeZone": { "top": 60, "right": 60, "bottom": 60, "left": 60 },
+      "html": "meetup-square.html",
+      "output": "square.png"
+    },
+    {
+      "slug": "meetup-poster-a4",
+      "name": "Meetup – A4 poster",
+      "description": "A4 print poster with program and a QR code to ostravska-bastlirna.cz/akce.",
+      "platform": "print",
+      "width": 794,
+      "height": 1123,
+      "scale": 3,
+      "outputFormat": "pdf",
+      "safeZone": { "top": 40, "right": 40, "bottom": 40, "left": 40, "note": "Keep 10 mm free for printer margins." },
+      "html": "meetup-poster-a4.html",
+      "output": "plakat-a4.png"
+    }
+  ],
+  "variables": [
+    { "key": "number", "label": "Meetup number", "type": "text", "required": true },
+    { "key": "numberPadded", "label": "Meetup number with two digits", "type": "text", "required": true },
+    { "key": "weekday", "label": "Weekday", "type": "text", "required": true },
+    { "key": "date", "label": "Date (d. m.)", "type": "text", "required": true },
+    { "key": "time", "label": "Time", "type": "text", "required": true, "defaultValue": "18–21 h" },
+    { "key": "venue", "label": "Venue", "type": "text", "required": true, "defaultValue": "Quest Lounge Ostrava" },
+    {
+      "key": "program",
+      "label": "Program",
+      "type": "list",
+      "required": true,
+      "fields": [
+        { "key": "index", "label": "Number (01)" },
+        { "key": "label", "label": "Item" }
+      ]
+    }
+  ]
+}

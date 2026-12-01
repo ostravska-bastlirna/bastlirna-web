@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  body { background: #05080c; color: #f0f1ed; font-family: "IBM Plex Mono", monospace; position: relative; }
+  .w { position: absolute; left: 73px; right: 73px; }
+  .prompt { top: 76px; color: #2fd6ff; font-size: 25px; white-space: nowrap; }
+  h1 { top: 120px; font-size: 96px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+  .date { top: 250px; color: #f3b21b; font-size: 50px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  h2 { top: 420px; font-size: 46px; font-weight: 600; letter-spacing: -0.01em; }
+  ul { top: 505px; list-style: none; font-size: 31px; }
+  li { height: 61px; white-space: nowrap; }
+  li b { color: #2fd6ff; font-weight: 500; margin-right: 26px; }
+  hr { position: absolute; left: 73px; right: 73px; top: 846px; border: 0; border-top: 2px solid #1c5a72; }
+  .foot { top: 896px; display: flex; align-items: center; gap: 40px; font-size: 42px; font-weight: 600; }
+  .foot svg { width: 112px; height: 112px; flex: none; }
+  .foot span { color: #2fd6ff; }
+</style>
+</head>
+<body>
+  <p class="w prompt">&gt; ./bastlirna --mesto=ostrava --setkani={{numberPadded}}</p>
+  <h1 class="w">#{{number}} meetup</h1>
+  <p class="w date">{{weekday}} {{date}} · {{time}}</p>
+  <h2 class="w">program</h2>
+  <ul class="w">{{#program}}<li><b>[{{index}}]</b>{{label}}</li>{{/program}}</ul>
+  <hr>
+  <div class="w foot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="1" fill="#2fd6ff"/><rect x="3" y="3" width="8" height="1" fill="#2fd6ff"/><rect x="11" y="3" width="1" height="1" fill="#f3b21b"/><rect x="12" y="3" width="1" height="1" fill="#2fd6ff"/><rect x="3" y="4" width="2" height="1" fill="#2fd6ff"/><rect x="7" y="4" width="6" height="1" fill="#2fd6ff"/><rect x="1" y="5" width="4" height="1" fill="#2fd6ff"/><rect x="7" y="5" width="8" height="1" fill="#2fd6ff"/><rect x="3" y="6" width="2" height="1" fill="#2fd6ff"/><rect x="7" y="6" width="6" height="1" fill="#2fd6ff"/><rect x="3" y="7" width="2" height="1" fill="#2fd6ff"/><rect x="10" y="7" width="3" height="1" fill="#2fd6ff"/><rect x="1" y="8" width="4" height="1" fill="#2fd6ff"/><rect x="7" y="8" width="2" height="1" fill="#2fd6ff"/><rect x="11" y="8" width="4" height="1" fill="#2fd6ff"/><rect x="3" y="9" width="2" height="1" fill="#2fd6ff"/><rect x="7" y="9" width="2" height="1" fill="#2fd6ff"/><rect x="11" y="9" width="2" height="1" fill="#2fd6ff"/><rect x="3" y="10" width="2" height="1" fill="#2fd6ff"/><rect x="7" y="10" width="2" height="1" fill="#2fd6ff"/><rect x="11" y="10" width="2" height="1" fill="#2fd6ff"/><rect x="1" y="11" width="4" height="1" fill="#2fd6ff"/><rect x="10" y="11" width="5" height="1" fill="#2fd6ff"/><rect x="3" y="12" width="10" height="1" fill="#2fd6ff"/><rect x="3" y="13" width="10" height="1" fill="#2fd6ff"/></svg><div>ostravská<span>_bastlírna</span></div></div>
+</body>
+</html>
